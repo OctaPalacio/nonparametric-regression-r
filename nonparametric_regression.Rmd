@@ -1,0 +1,727 @@
+---
+title: "Trabajo Practico Final"
+author: 
+  - "Juli Garbulsky"
+  - "Octavio Palacio"
+  - "Luz Del Valle Rodriguez"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+date: "2024-07-11"
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(tinytex.verbose = TRUE)
+```
+
+# EJERCICIO 1
+
+## EJERCICIO 1)A)
+
+Tenemos que $(X_i, Y_i) \sim (X, Y)$, donde $X, Y \in \mathbb{R}$ y
+$E(Y \mid X = x) = m(x)$
+
+Y
+$\hat{m}_h(x) = \sum_{i=1}^n Y_i \frac{K\left(\frac{X_i - x}{h}\right)}{\sum_{j=1}^n K\left(\frac{X_j - x}{h}\right)} = \sum_{i=1}^n Y_i w_{i,h}(x)$
+
+Queremos ver que si $\hat{Y}_i = \hat{m}_h(X_i)$ ,
+$\hat{Y} =\begin{pmatrix}
+\hat{Y_1} \\
+\vdots \\
+\hat{Y_n}
+\end{pmatrix}$ entonces $\hat{Y}=S\cdot Y$
+
+Tenemos que
+$\hat{Y}_i = \hat{m}_h(X_i) = \sum_{i=1}^n Y_i w_{i,h}(X_i) = \begin{pmatrix}
+w_{1,h}(X_i),\dots, w_{n,h}(X_i)
+\end{pmatrix}
+\cdot
+\begin{pmatrix}
+Y_1 \\
+\vdots \\
+Y_n
+\end{pmatrix}$
+
+Por lo tanto $\hat{Y} = \begin{pmatrix} \hat{Y}_1\\ \vdots \\
+\hat{Y}_n
+\end{pmatrix} = \begin{pmatrix}w_{1,h}(X_1) & \dots & w_{n,h}(X_1)\\  \vdots &\ddots& \vdots \\ w_{1,h}(X_n) & \dots & w_{n,h}(X_n)\end{pmatrix} \cdot \begin{pmatrix}
+Y_1 \\
+\vdots \\
+Y_n
+\end{pmatrix}$
+
+Luego
+$S = \begin{pmatrix}w_{1,h}(X_1) & \dots & w_{n,h}(X_1)\\  \vdots &\ddots& \vdots \\ w_{1,h}(X_n) & \dots & w_{n,h}(X_n)\end{pmatrix}$
+
+## EJERCICIO 1)B)
+
+Primero veamos que vale $(2)$:
+
+Tenemos que
+$CV(h) = \frac{1}{n} \sum_{i=1}^n (Y_i - \hat{m}_h^{-i} (X_i))^2$
+
+Y queremos ver que
+$\hat{m}_h^{-i} (X_i) = \frac{\hat{m}_h(X_i) - Y_i\cdot w_{i,h}(X_i)}{1 - w_{i,h}(X_i)}$
+
+Primero sabemos que $\hat{m}_h(X_i)=\sum_{j=1}^nY_j\cdot w_{j,h}(X_i)$
+
+Luego
+
+$$ \hat{m}_h(X_i) - Y_i\cdot w_{i,h}(X_i) = \sum_{j=1}^nY_j\cdot w_{j,h}(X_i)\ -\ Y_i\cdot w_{i,h}(X_i) \\  = \sum_{j=1 \\ j \neq i}^nY_j\cdot w_{j,h}(X_i) = * $$
+
+Y como
+$w_{j,h}(X_i) = \frac{K\left(\frac{X_j-X_i}{h}\right)}{\sum_{ m=1}^nK\left(\frac{X_m - X_i}{h}\right)}$
+
+Entonces
+$*=\sum_{j=1 \\ j \neq i}^nY_j \cdot \frac{K\left(\frac{X_j-X_i}{h}\right)}{\sum_{m=1}^nK\left(\frac{X_m - X_i}{h}\right)}$
+
+Por otra parte
+
+$$1-w_{i,h}(X_i)  = \frac{K\left(\frac{X_j-X_i}{h}\right)}{\sum_{ m=1}^nK\left(\frac{X_m - X_i}{h}\right)} \\ = \frac{\sum_{m=1}^nK\left(\frac{X_m - X_i}{h}\right)-K\left(\frac{X_j-X_i}{h}\right)}{\sum_{ m=1}^nK\left(\frac{X_m - X_i}{h}\right)} \\ = \frac{\sum_{m=1 \\ m \neq i}^nK\left(\frac{X_m - X_i}{h}\right)}{\sum_{ m=1}^nK\left(\frac{X_m - X_i}{h}\right)}  $$
+
+Luego
+$$ \frac{\hat{m}_h(X_i) - Y_i\cdot w_{i,h}(X_i)}{1 - w_{i,h}(X_i)} = \frac{\sum_{j=1 \\ j \neq i}^nY_j \cdot \frac{K\left(\frac{X_j-X_i}{h}\right)}{\sum_{m=1}^nK\left(\frac{X_m - X_i}{h}\right)}}{\frac{\sum_{m=1 \\ m \neq i}^nK\left(\frac{X_m - X_i}{h}\right)}{\sum_{ m=1}^nK\left(\frac{X_m - X_i}{h}\right)}} \ $$
+
+$= \frac{\frac{1}{\sum_{m=1}^nK\left(\frac{X_m - X_i}{h}\right)} \cdot \sum_{j=1 \\ j \neq i}^nY_j \cdot K\left(\frac{X_j-X_i}{h}\right)}{\frac{\sum_{m=1 \\ m \neq i}^nK\left(\frac{X_m - X_i}{h}\right)}{\sum_{ m=1}^nK\left(\frac{X_m - X_i}{h}\right)}} \\$
+
+$= \frac{\sum_{ m=1}^nK\left(\frac{X_m - X_i}{h}\right)}{\sum_{m=1}^nK\left(\frac{X_m - X_i}{h}\right)} \cdot \frac{\sum_{j=1 \\ j \neq i}^nY_j \cdot K\left(\frac{X_j-X_i}{h}\right)}{\sum_{m=1 \\ m \neq i}^nK\left(\frac{X_m - X_i}{h}\right)}  \\$
+
+$= \frac{\sum_{j=1 \\ j \neq i}^nY_j \cdot K\left(\frac{X_j-X_i}{h}\right)}{\sum_{m=1 \\ m \neq i}^nK\left(\frac{X_m - X_i}{h}\right)} \\$
+
+$= \sum_{j=1 \\ j \neq i}^nY_i\cdot \frac{K\left(\frac{X_j-X_i}{h}\right)}{\sum_{m=1 \\ m \neq i}^nK\left(\frac{X_m - X_i}{h}\right)} = *_2$
+
+Y como
+
+$w_{j,h}^{-i}(X_i) = \frac{K\left(\frac{X_j-X_i}{h}\right)}{\sum_{m=1 \\ m \neq i}^nK\left(\frac{X_m - X_i}{h}\right)}$
+
+Entonces
+$*_2 = \sum_{j=1 \\ j \neq i}^nY_i\cdot w_{j,h}^{-i}(X_i) = m_{h}^{-i}(X_i)$
+
+Que es lo que queriamos ver.
+
+Ahora veamos que vale $(3)$:
+
+Queremos ver que
+$CV(h) = \frac{1}{n} \sum_{i=1}^n \frac{(Y_i - \hat{m}_h(X_i))^2}{(1 - w_{i,h}(X_i))^2}$
+
+Sabemos que
+$CV(h) = \frac{1}{n} \sum_{i=1}^n (Y_i - \hat{m}_h^{-i} (X_i))^2$
+
+Y por $(2)$ tenemos que
+$m_{h}^{-i}(X_i)=\frac{\hat{m}_h(X_i) - Y_i\cdot w_{i,h}(X_i)}{1 - w_{i,h}(X_i)}$
+
+Entonces
+
+$CV(h) =\frac{1}{n} \sum_{i=1}^n\left(Y_i-\frac{\hat{m}_h(X_i) - Y_i\cdot w_{i,h}(X_i)}{1 - w_{i,h}(X_i)}\right)^2 \\$
+
+$= \frac{1}{n} \sum_{i=1}^n\left(\frac{Y_i\cdot (1 - w_{i,h}(X_i))-\hat{m}_h(X_i) + Y_i\cdot w_{i,h}(X_i)}{1 - w_{i,h}(X_i)}\right)^2 \\$
+
+$=\frac{1}{n} \sum_{i=1}^n\left(\frac{Y_i - Y_i\cdot w_{i,h}(X_i) + Y_i\cdot w_{i,h}(X_i)-\hat{m}_h(X_i)}{1 - w_{i,h}(X_i)} \right)^2 \\$
+
+$= \frac{1}{n} \sum_{i=1}^n \left(\frac{Y_i - \hat{m}_h(X_i)}{1 - w_{i,h}(X_i)}\right)^2 \\$
+
+$= \frac{1}{n} \sum_{i=1}^n \frac{(Y_i - \hat{m}_h(X_i))^2}{(1 - w_{i,h}(X_i))^2}$
+
+Que es lo que queriamos probar.
+
+# EJERCICIO 2
+
+## Cargar y definir datos
+
+Nos quedamos con los datos femeninos del set otorgado.
+
+```{r}
+individuals <- read.csv("individuals.csv",
+                        sep = ";", 
+                        header = TRUE)
+
+datos <- individuals[individuals$SEX==2,] #Filtrar datos femeninos 
+```
+
+## Análisis Exploratorio de Datos
+
+Dado que no conocemos los datos, realizaremos un breve análisis de las
+variables involucradas en las consignas. - BUTTOCK.KNEE.LENGTH =
+longitud del fémur en mm. - HIP.CIRCUMFERENCE = circunferencia de la
+cadera en mm.
+
+### Visualización de Datos
+
+```{r}
+longitud_femur <- datos$BUTTOCK.KNEE.LENGTH
+contorno_cadera <- datos$HIP.CIRCUMFERENCE
+par(mfrow = c(1, 2))
+boxplot(longitud_femur, 
+        col = rgb(1, 0, 0, alpha = 0.4), # Color
+        main = "Longitud fémur")
+boxplot(contorno_cadera, 
+        col = rgb(1, 1, 0, alpha = 0.4), # Color
+        main = "Contorno cadera")
+
+```
+
+Vemos que los valores atipicos son los iguales a cero.
+
+## EJERCICIO 2)A)
+
+Filtramos los datos de longitudes de fémur y de cirunferencias de
+caderas no nulas para realizar el diagrama de dispersión.
+
+```{r, echo=FALSE}
+#circunferencias de caderas
+datos_cadera_sin0 <- datos$HIP.CIRCUMFERENCE[datos$HIP.CIRCUMFERENCE != 0 
+                                             & datos$BUTTOCK.KNEE.LENGTH != 0]
+
+#longitudes de fémures
+datos_femur_sin0 <- datos$BUTTOCK.KNEE.LENGTH[datos$HIP.CIRCUMFERENCE != 0 
+                                              & datos$BUTTOCK.KNEE.LENGTH != 0]
+```
+
+Realizamos el diagrama de dispersión.
+
+```{r, echo=FALSE}
+
+plot(datos_cadera_sin0, datos_femur_sin0,
+     xlab = "Circunferencia de cadera",
+     ylab = "Longitud fémur",
+     main = "Diagrama de dispersión",
+     col = rgb(0, 0, 1, alpha = 0.4))
+
+```
+
+Este gráfico sugiere que la circunferencia de la cadera y la longitud
+del fémur son variables correlacionadas, ya que al crecer una la otra
+también. Vemos a simple vista que podría haber una relación lineal entre
+las mismas, por lo tanto parece razonable considerar un modelo de
+regresión lineal para predecir una en función de la otra.
+
+## EJERCICIO 2)B)
+
+En general nos conviene tener la mayor cantidad de datos por lo tanto
+filtramos solo los datos con la circunferencia de la cadera igual 0 dado
+que son valores atípicos, en este caso puede deberse a la falta de
+datos.
+
+```{r}
+#Filtrar datos con circunferencia de cadera nula
+datos_cadera <- datos[datos$HIP.CIRCUMFERENCE!=0,]
+ 
+edad_meses <- datos_cadera$AGE.IN.MONTHS
+cadera_mm <- datos_cadera$HIP.CIRCUMFERENCE
+
+# Calcular cuantiles de la edad en meses 
+cuantiles <- quantile(edad_meses, probs = c(0.25, 0.50, 0.75))
+
+# Crear grupos etarios
+grupo_etario_1 <- datos_cadera[edad_meses < cuantiles[1],]
+grupo_etario_2 <- datos_cadera[edad_meses >= cuantiles[1] 
+                               & edad_meses < cuantiles[2],]
+grupo_etario_3 <- datos_cadera[edad_meses >= cuantiles[2] 
+                               & edad_meses < cuantiles[3],]
+grupo_etario_4 <- datos_cadera[edad_meses >= cuantiles[3],] 
+
+# Circunferencia de la cadera por grupo
+cadera_grupo_etario_1 <- grupo_etario_1$HIP.CIRCUMFERENCE
+cadera_grupo_etario_2 <- grupo_etario_2$HIP.CIRCUMFERENCE
+cadera_grupo_etario_3 <- grupo_etario_3$HIP.CIRCUMFERENCE
+cadera_grupo_etario_4 <- grupo_etario_4$HIP.CIRCUMFERENCE
+
+```
+
+Hacemos la estimación de las medianas con la mediana muestral.
+
+```{r}
+
+# Estimar la mediana de la cadera en cada grupo
+mediana_1 <- median(cadera_grupo_etario_1)
+mediana_2 <- median(cadera_grupo_etario_2)
+mediana_3 <- median(cadera_grupo_etario_3)
+mediana_4 <- median(cadera_grupo_etario_4)
+
+# Imprimir intervalos de confianza
+
+cat("\nEstimación de medianas por grupo\n")
+cat("Grupo etario 1:", mediana_1, "\n")
+cat("Grupo etario 2:", mediana_2, "\n")
+cat("Grupo etario 3:", mediana_3, "\n")
+cat("Grupo etario 4:", mediana_4, "\n")
+
+```
+
+Intervalos de confianza bootstrap normal de nivel 0.95 para cada una de
+las 4 medianas.
+
+```{r}
+# Función para estimar el error estandar de la mediana mediante bootstrap
+estimar_se_mediana <- 
+  function(x, B = 1000){
+    n <- length(x)
+    
+    #Vector que contendrá los B valores
+    tita_sombrero_boot <- rep(0, B)
+    for(i in 1:B){
+      
+      #Tomamos una muestra con reposición de tamaño n de las muestras originales
+      Xboot <- sample(x, n, replace = TRUE)
+      
+      #Calculamos la mediana de la última muestra y la agregamos al vector
+      tita_sombrero_boot[i] <- median(Xboot)
+    }
+    
+    #Calculamos el error standard
+    sqrt(mean((tita_sombrero_boot-mean(tita_sombrero_boot))**2))
+  }
+```
+
+Intervalo de confianza bootstrap normal de nivel aproximado 0.95.
+
+```{r}
+set.seed(123)
+# Intervalo de confianza bootsrap para el grupo etario 1 
+se_boot_1 <- estimar_se_mediana(cadera_grupo_etario_1)
+intervalo_boot_1 <- c(mediana_1 - 1.96*se_boot_1, mediana_1 + 1.96*se_boot_1)
+
+
+# Intervalo de confianza bootsrap para el grupo etario 2
+se_boot_2 <- estimar_se_mediana(cadera_grupo_etario_2)
+intervalo_boot_2 <- c(mediana_2 - 1.96*se_boot_2, mediana_2 + 1.96*se_boot_2)
+
+# Intervalo de confianza bootsrap para el grupo etario 3
+se_boot_3 <- estimar_se_mediana(cadera_grupo_etario_3)
+intervalo_boot_3 <- c(mediana_3 - 1.96*se_boot_3, mediana_3 + 1.96*se_boot_3)
+
+
+# Intervalo de confianza bootsrap para el grupo etario 1 
+se_boot_4 <- estimar_se_mediana(cadera_grupo_etario_4)
+intervalo_boot_4 <- c(mediana_4 - 1.96*se_boot_4, mediana_4 + 1.96*se_boot_4)
+
+# Imprimir los resultados
+cat("\nIntervalo de confianza bootstrap normal de nivel 0.95\n")
+cat("Grupo etario 1:", intervalo_boot_1, "\n")
+cat("Grupo etario 2:", intervalo_boot_2, "\n")
+cat("Grupo etario 3:", intervalo_boot_3, "\n")
+cat("Grupo etario 4:", intervalo_boot_4, "\n")
+
+```
+
+Los intervalos bootstrap solicitados los calculamos sabiendo que nuestro
+estimador de la mediana tiene una distribución asintótica normal.
+Primero calculamos el error estándar del mismo usando bootstrap no
+paramétrico. Luego, para el intervalo de confianza usamos los cuantiles
+de la normal correspondientes a un nivel de confianza 0.95 como vimos en
+la teorica.
+
+## EJERCICIO 2)C)
+
+### Item i)
+
+Hacemos el ksmooth para las ventanas 50 y 100.
+
+```{r}
+ksmooth_ventana_50 <- ksmooth(datos_cadera_sin0,
+                              datos_femur_sin0,
+                              kernel = "normal",
+                              bandwidth = 50)
+
+ksmooth_ventana_100 <- ksmooth(datos_cadera_sin0,
+                               datos_femur_sin0,
+                               kernel = "normal",
+                               bandwidth = 100)
+```
+
+Luego graficamos.
+
+```{r}
+plot(datos_cadera_sin0, datos_femur_sin0,
+     xlab = "Circunferencia de cadera",
+     ylab = "Longitud fémur",
+     main = "Diagrama de dispersión con regresiones",
+     col = "pink") 
+lines(ksmooth_ventana_50, col = "blue")
+lines(ksmooth_ventana_100, col = "green")
+ legend("topleft",
+        legend = c("Ksmooth con ventana = 50","Ksmooth con ventana = 100"),
+        fill=c("blue","green"))
+```
+
+El grafico sugiere que donde tenemos mayor cantidad de datos los ajustes
+son similares y donde hay menor cantidad difieren. En el lado izquierdo
+(valores bajos de la cadera) vemos que el ksmooth con ventana 50 el
+ajuste parece ser mejor, mientras que para valores altos de la cadera
+tenemos que el ksmooth con ventana 50 se sobreajusta a los datos. Esto
+pasa debido a que tomamos una ventana mas chica y hay una baja cantidad
+de datos en la zona, se ve que para la ventana 100 el sobreajuste no se
+da. Para valores de cadera grandes nos quedamos con el ajuste dado por
+la ventana 100, dado que aproxima mejor los puntos en esa zona por la
+baja densidad de datos. Para el resto de valores nos quedamos con la
+ventana 50 porque notamos que ajusta mejor estos datos y la curva sigue
+siendo considerablemente suave.
+
+### Item ii)
+
+Primero definimos la grilla de las ventanas entre 20 y 50.
+
+```{r}
+ventanas <- 20:50
+```
+
+Definimos la función de convalidación cruzada basada en leave-one-out.
+
+```{r}
+CV_leaveoneout <- function(x, y, ventana) {
+  
+  #Tomamos n = al largo de x
+  n <- length(x)
+  errores <- c()
+  
+  #Para cada i en (1,n) vemos CV
+  for (i in 1:n) {
+    #Calculamos el valor estimado de y_i con el ajuste ksmooth
+    y_estimado <- ksmooth(x[-i], y[-i], "normal", bandwidth = ventana,
+                           x.points = x[i])$y
+    
+    #Calculamos el error de esa estimación
+    
+    error <- (y[i]-y_estimado)^2
+    
+    #Agregamos a nuestro vector de errors
+    errores <- c(errores, error)
+  }
+  
+  #Calculamos el ECM
+  ecm <- mean(errores)
+  
+  return(ecm)
+}
+
+```
+
+Calculamos la función de convalidación cruzada basada en leave-one-out
+para cada ventana.
+
+```{r}
+error_cv_ventanas <- c()
+
+for (ventana in ventanas) {
+  error_cv <- CV_leaveoneout(datos_cadera_sin0, datos_femur_sin0, ventana)
+  error_cv_ventanas <- c(error_cv_ventanas, error_cv)
+}
+```
+
+Buscamos el valor minimo entre todas las ventanas.
+
+```{r}
+minimo_error_cv <- min(error_cv_ventanas)
+indice_minimo_error_cv <- which.min(error_cv_ventanas)
+ventana_error_minimo <- ventanas[indice_minimo_error_cv]
+```
+
+Graficamos la función objetivo y representamos al parámetro óptimo
+hallado.
+
+```{r}
+#Ploteo de la funcion objetivo
+plot(ventanas, error_cv_ventanas,
+     main = "Función objetivo",
+     xlab = "Ventana",
+     ylab = "Error",)
+
+#Representamos el optimo
+points(ventana_error_minimo, minimo_error_cv,
+       col = "blue", pch = 16)
+legend("topright", legend = c("Ventana óptima"),fill=c("blue"))
+text(ventana_error_minimo -1, minimo_error_cv+0.3, 
+     labels = paste(
+       "(", ventana_error_minimo, ",", round(minimo_error_cv, 2), ")",
+       sep = ""), 
+     pos = 4, col = "blue")
+```
+
+### Item iii)
+
+Definimos la función del núcleo gaussiano.
+
+```{r}
+# Función que puede tomar un valor o un vector, devuelve el núcleo o un vector
+# con los núcleos. 
+nucleo <- function(x) {
+  return(dnorm(x))
+}
+```
+
+Luego definimos la función nwsmooth.
+
+```{r}
+nwsmooth <- function(x_k, X, Y, ventana){
+  
+  Y_estimado <-sum(Y * (nucleo((X-x_k)/ventana))/(sum(nucleo((X-x_k)/ventana))))
+  return(Y_estimado)
+}
+
+# Función que devuelve el w_i de x_k con una ventana dada
+w <- function(i, x_k,X, ventana){
+  numerador <- nucleo((X[i]-x_k)/ventana)
+  denominador <- sum(nucleo((X-x_k)/ventana))
+  w_i <- numerador/denominador
+  return(w_i)
+}
+```
+
+Ahora creamos la función de convalidación cruzada a partir de la
+igualdad $(3)$ del ejercicio 1.
+
+```{r}
+cv_nwsmooth <- function(bandwidth, X, Y){
+  n <- length(X)
+  errores <- c()
+  for (i in 1:n) {
+    numerador <- Y[i]-nwsmooth(X[i],X,Y,ventana)
+    denominador <- 1-w(i,X[i],X,ventana)
+    error <- (numerador/denominador)**2
+    errores <- c(errores,error)
+  }
+  ecm <- mean(errores)
+  return(ecm)
+}
+```
+
+Calculamos la función de convalidación cruzada basada en leave-one-out
+para cada ventana.
+
+```{r}
+ventanas_nw <- 20:50
+errores <- c()
+
+for (ventana in ventanas_nw) {
+  error_cv_nw <- cv_nwsmooth(ventana, datos_cadera_sin0, datos_femur_sin0)
+  errores <- c(errores, error_cv_nw)
+}
+
+```
+
+Buscamos el valor mínimo entre todas las ventanas.
+
+```{r}
+minimo_error <- min(errores)
+indice_minimo_error <- which.min(errores)
+mejor_ventana <- ventanas[indice_minimo_error]
+```
+
+Graficamos la función objetivo y representamos al parámetro óptimo
+hallado.
+
+```{r}
+#Ploteo de la funcion objetivo
+plot(ventanas_nw, errores,
+    main = "Función objetivo",
+     xlab = "Ventana",
+     ylab = "Error",)
+#Representamos el optimo
+points(mejor_ventana, minimo_error, col = "blue", pch = 16)
+legend("topright", legend = c("Ventana óptima"),fill=c("blue"))
+text(mejor_ventana -1, minimo_error+10, 
+     labels = paste(
+       "(", mejor_ventana, ",", round(minimo_error, 2), ")",
+       sep = ""), 
+     pos = 4, col = "blue")
+```
+
+Como nos quedo que la mejor ventana es 20, tomamos la grilla 5:30 para
+analizar si hay alguna ventana mejor menor a 20.
+
+```{r}
+ventanas_nw_2 <- 5:30
+errores_2 <- c()
+
+for (ventana in ventanas_nw_2) {
+  error_cv_nw <- cv_nwsmooth(ventana, datos_cadera_sin0, datos_femur_sin0)
+  errores_2 <- c(errores_2, error_cv_nw)
+}
+minimo_error_2 <- min(errores_2)
+indice_minimo_error_2 <- which.min(errores_2)
+mejor_ventana_2 <- ventanas_nw_2[indice_minimo_error_2]
+
+#Plotear de la funcion objetivo
+plot(ventanas_nw_2, errores_2,
+    main = "Función objetivo",
+     xlab = "Ventana",
+     ylab = "Error",)
+#Representar el optimo
+points(mejor_ventana_2, minimo_error_2, col = "blue", pch = 16)
+legend("topright", legend = c("Ventana óptima"),fill=c("blue"))
+text(mejor_ventana_2 -1, minimo_error_2+1, 
+     labels = paste(
+       "(", mejor_ventana_2, ",", round(minimo_error_2, 2), ")",
+       sep = ""), 
+     pos = 4, col = "blue")
+```
+
+Como la ventana óptima es 15, nos quedamos con la grilla 5:30.
+
+Dado que nwsmooth no nos ordena los datos los reordenamos.
+
+```{r}
+n <- length(datos_cadera_sin0)
+# Ordenar los datos de cadera
+ordenado <- order(datos_cadera_sin0)
+datos_cadera_ordenados <- datos_cadera_sin0[ordenado]
+# Ordenar los datos estimados siguiendo el orden de los datos de cadera
+y_estimado_ordenado <- c()
+
+for (i in 1:n) {
+  x_k <- datos_cadera_ordenados[i]
+  X <- datos_cadera_sin0
+  Y <- datos_femur_sin0
+  
+  y_estimado <- nwsmooth(x_k, X, Y, mejor_ventana_2)
+  y_estimado_ordenado <- c(y_estimado_ordenado, y_estimado)
+
+  }
+```
+
+Por ultimo graficamos el ítem a) y agregamos mediante lines con un nuevo
+color nuestro nuevo ajuste.
+
+```{r}
+# Graficar
+plot(datos_cadera_sin0, datos_femur_sin0,
+     xlab = "Circunferencia de cadera",
+     ylab = "Longitud fémur",
+     main = "Diagrama de dispersión con ajuste nwsmooth",
+     col = "pink") 
+lines(datos_cadera_sin0[ordenado], y_estimado_ordenado, col = "purple")
+legend("topleft",
+        legend = c("nwsmooth con ventana óptima"),
+        fill=c("purple"))
+
+```
+
+### Item iv)
+
+Obtenemos la recta mediante el método de cuadrados mínimos.
+
+```{r}
+recta_cuadrados_minimos <- lm(datos_femur_sin0 ~ datos_cadera_sin0)
+
+```
+
+Luego ajustamos el modelo ksmooth.
+
+```{r}
+ksmooth_mejor_ventana <- ksmooth(datos_cadera_sin0,
+                                 datos_femur_sin0,
+                                 "normal",
+                                 bandwidth = ventana_error_minimo)
+```
+
+Por ultimo graficamos lo pedido.
+
+```{r}
+plot(datos_cadera_sin0, datos_femur_sin0,
+     xlab = "Circunferencia de cadera",
+     ylab = "Longitud fémur",
+     main = "Diagrama de dispersión y ajustes",
+     col = "pink")
+lines(ksmooth_mejor_ventana, col = "blue")
+lines(datos_cadera_sin0[ordenado], y_estimado_ordenado, col = "red")
+abline(recta_cuadrados_minimos, col = "green")
+legend("topleft",
+        legend = c("Ksmooth con ventana óptima",
+                   "Nwsmooth con ventana óptima",
+                   "Cuadrados minimos"
+                   ),
+        fill=c("blue","red", "green"))
+```
+
+Descartamos el ajuste dado por cuadrados mínimos ya que no capta la
+fluctuación de los datos. Los ajustes ksmooth y nwsmooth dan
+esencialmente lo mismo ya que son dos implementaciones distintas del
+estimador de Nadaraya-Watson debido a eso no tenemos preferencia entre
+ellas.
+
+## EJERCICIO 2)D)
+
+### Item I)
+
+Función linearsmooth que calcula el estimador lineal local de la
+regresión usando nucleo normal para un conjunto de datos dado y una
+ventana determinada.
+
+```{r}
+
+linearsmooth <- function(x, datos_x, datos_y, ventana){
+  n <- length((datos_x))
+  X <- cbind(rep(1, n), datos_x -x) #matriz X definida en el paper
+  Y <- cbind(datos_y) # vector columna de los datos a aproximar
+  valores_diagonal <- nucleo((datos_x - x )/ ventana)
+  #matriz diagonal con nucleo gaussiano en (xi-x)/ventana
+  W <- diag(valores_diagonal) 
+  X_t <- t(X)
+  matriz_inversa <- solve(X_t%*%W%*%X)
+  vector_coeficientes <- matriz_inversa%*%X_t%*%W%*%Y
+  return(vector_coeficientes[1])
+}
+```
+
+### Item II)
+
+Aplicamos el estimador implementado a los datos de cadera y fémur con
+ventana de tamaño 40.
+
+```{r}
+# Aplicar estimador a los datos
+n<-length(datos_cadera_sin0)
+estimados_linearsmooth <- c()
+for(i in 1:n){
+  y_estimado <- linearsmooth(datos_cadera_sin0[i], 
+                             datos_cadera_sin0,
+                             datos_femur_sin0,
+                             40)
+  estimados_linearsmooth <- c(estimados_linearsmooth, y_estimado)
+}
+```
+
+Graficamos la estimación de linearsmooth en el diagrama de dispersión.
+
+```{r}
+#Previo a graficar ordenamos los datos
+estimados_linearsmooth_ordenado <- estimados_linearsmooth[order(datos_cadera_sin0)]
+plot(datos_cadera_sin0, datos_femur_sin0,
+     xlab = "Circunferencia de cadera",
+     ylab = "Longitud fémur",
+     main = "Diagrama de dispersión con linearsmooth",
+     col = "pink")
+lines(datos_cadera_ordenados, estimados_linearsmooth_ordenado, col = "blue")
+legend("topleft",
+        legend = c("Linearsmooth con ventana óptima"),
+        fill=c("blue"))
+```
+
+### Item III)
+
+Graficamos en un mismo plot el estimador de Nadaraya–Watson obtenido con
+la ventana optima hallada en el ıtem (c) iii) y el estimador del ıtem
+anterior.
+
+```{r}
+plot(datos_cadera_sin0, datos_femur_sin0,
+     xlab = "Circunferencia de cadera",
+     ylab = "Longitud fémur",
+     main = "Diagrama de dispersión con ajustes",
+     col = "pink")
+lines(datos_cadera_ordenados, estimados_linearsmooth_ordenado, col = "blue")
+lines(datos_cadera_sin0[ordenado], y_estimado_ordenado, col = "red")
+legend("topleft",
+        legend = c("Linearsmooth con ventana óptima",
+                   "NWsmooth con ventana óptima"),
+        fill=c("blue","red"))
+```
+
+Ambos estimadores se aproximan bien a los datos. Notamos que el
+estimador linearsmooth es más suave, mientras que el nwsmooth fluctua
+más cuando hay menor cantidad de datos.
